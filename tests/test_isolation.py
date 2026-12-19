@@ -66,6 +66,8 @@ def test_bazi_prompt_isolation():
     )
     assert "盲派" in p
     assert "配偶宫" in p
+    assert "不超过2个" in p
+    assert "参考" in p
     assert "夫妻宫化忌" not in p
     assert "天府" not in p
     assert "三方四正" not in p
@@ -99,6 +101,8 @@ def test_ziwei_prompt_isolation():
     )
     assert "紫微斗数" in p
     assert "双盘互飞" in p
+    assert "不超过2个" in p
+    assert "参考" in p
     for term in banned_bazi_terms:
         assert term not in p, f"紫微合婚 Prompt 混入八字术语: {term}"
 
