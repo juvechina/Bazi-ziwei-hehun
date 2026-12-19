@@ -1,6 +1,7 @@
 <div align="center">
-  <img src="docs/logo-cat.svg" alt="小喵命理 Logo" width="96" height="96" />
-  <h1>Bazi & Ziwei Hehun / Partner Choice MCP Server</h1>
+  <img src="docs/logo.svg" alt="小喵命理" height="76" />
+  <h1>八字与紫微斗数 · 合婚与择偶 MCP 服务</h1>
+  <p><strong>Bazi &amp; Ziwei Hehun / Partner Choice MCP Server</strong></p>
   <p>
     <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
     <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+"></a>
