@@ -91,17 +91,12 @@ def build_ziwei_hehun_prompt(
     my_status: str = "",
     peer_status: str = "",
     relationship_status: str = "",
-    school: str = "blind",
     facts_ctx: str = "",
     mcp_ctx: str = ""
 ) -> str:
     school_name = "资深紫微斗数命理大师"
-    method_name = "以盲派命理为宗，深入剖析双方配偶宫（日支）刑冲破害穿绝、夫妻星（财官）做功与引动、干支象法与相处机制"
-    if school == "academic":
-        school_name = "资深紫微斗数命理大师"
-        method_name = "以子平格局与五行生克为宗，深入剖析双方五行喜用互补度、日干相合、日支相生相克及格局调候"
+    method_name = "基于双方紫微斗数命盘，深入考察双方命宫主星性格共鸣、夫妻宫与福德宫互动承接、三方四正吉煞星曜配合，以及双方生年与大限四化对彼此命盘的引动（双盘互飞）"
 
-    status_desc = ""
     status_desc = ""
     if my_status or peer_status or relationship_status:
         status_desc = "\n【已知现实状态】我的婚姻状态：" + (my_status or "未知") + "；对方婚姻状态：" + (peer_status or "未知") + "；两人当前关系：" + (relationship_status or "未知") + "\n"
@@ -118,7 +113,6 @@ def build_ziwei_hehun_prompt(
 1. 命盘地位与顺序固定：第一张为命主本人紫微斗数，第二张为对象紫微斗数，严禁混淆身份。
 2. 聚焦关系动力：深入推演两人的性格磨合点、现实阻力、金钱与事业互助能力、情感长久稳定性。
 3. 区分命理可能性与现实环境：结合已知现实事实，给出落地、温和、克制且有建设性的相处建议。
-4. 严禁恐吓断语（如克夫、克妻、必离等），严禁断生死灾病，用平实专业的大白话讲清命理机理。
 {status_desc}{facts_block}{mcp_block}
 【用户诉求与提问】
 {q_text}
@@ -137,15 +131,11 @@ def build_ziwei_partner_choice_prompt(
     chart_a_str: str,
     chart_b_str: str,
     status_notes: str = "",
-    school: str = "blind",
     facts_ctx: str = "",
     mcp_ctx: str = ""
 ) -> str:
     school_name = "资深紫微斗数命理大师"
-    method_name = "以盲派干支做功、配偶宫穿害刑合与夫妻星引动为主线"
-    if school == "academic":
-        school_name = "资深紫微斗数命理大师"
-        method_name = "以五行旺衰喜用互补与日支配偶宫生克为主线"
+    method_name = "以命主命宫与福德宫星曜需求为主线，对比候选人甲与乙夫妻宫星曜组合的承接差异，以及双方生年四化飞入命主命盘的引动不同"
 
     facts_block = ("\n【已核验现实事实】\n" + facts_ctx + "\n") if facts_ctx.strip() else ""
     mcp_block = ("\n【紫微斗数需求与供给匹配线索】\n" + mcp_ctx + "\n") if mcp_ctx.strip() else ""
@@ -157,9 +147,8 @@ def build_ziwei_partner_choice_prompt(
 
 【推演规则】
 1. 命盘身份绝对固定：第一张=命主本人，第二张=候选人甲，第三张=候选人乙。
-2. 核心比对逻辑：优先看“命主最核心的五行/情感需求是什么”，再分别检验“甲能提供什么、乙能提供什么”。
-3. 区分表面吸引与深层供给：紫微斗数互动合多、感情热烈，并不等于适合长远婚姻；重点揭示甲与乙分别潜藏的紫微斗数结构性错配。
-4. 不替命主做绝对化武断决定，而是客观呈现各自的互动动力、相处成本与磨合难点，赋能用户自主抉择。
+2. 核心比对逻辑：优先看“命主最核心的星曜/情感需求是什么”，再分别检验“甲能提供什么、乙能提供什么”。
+3. 区分表面吸引与深层供给：吉星会照多、感情热烈，并不等于适合长远婚姻；重点揭示甲与乙分别潜藏的星曜结构性错配。
 {status_notes}{facts_block}{mcp_block}
 【用户咨询问题】
 {q_text}

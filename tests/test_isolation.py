@@ -70,14 +70,44 @@ def test_bazi_prompt_isolation():
     assert "天府" not in p
     assert "三方四正" not in p
 
+    # 八字择偶对比 Prompt 同样不得混入紫微斗数词汇
+    p2 = build_bazi_partner_choice_prompt(
+        question="选哪个更合适？",
+        my_chart_str="甲子 丙寅 甲子 乙丑",
+        chart_a_str="乙丑 戊辰 己未 丁卯",
+        chart_b_str="丙寅 庚午 辛巳 壬辰",
+        school="blind"
+    )
+    assert "盲派" in p2
+    assert "夫妻宫化忌" not in p2
+    assert "天府" not in p2
+    assert "三方四正" not in p2
+    assert "四化" not in p2
+    assert "福德宫" not in p2
+
 
 def test_ziwei_prompt_isolation():
     # 验证紫微斗数 Prompt 绝不含八字十神日主词汇
+    banned_bazi_terms = [
+        "盲派", "子平", "日主", "日干", "日支", "干支", "十神",
+        "五行", "财官", "喜用", "调候", "格局", "配偶宫"
+    ]
     p = build_ziwei_hehun_prompt(
         question="两人适合结婚吗？",
         my_chart_json='{"palaces": {"命宫": "紫微天府"}}',
         peer_chart_json='{"palaces": {"命宫": "七杀"}}'
     )
     assert "紫微斗数" in p
-    assert "日主" not in p
-    assert "喜用神" not in p
+    assert "双盘互飞" in p
+    for term in banned_bazi_terms:
+        assert term not in p, f"紫微合婚 Prompt 混入八字术语: {term}"
+
+    # 紫微择偶对比 Prompt 同样不得混入八字术语
+    p2 = build_ziwei_partner_choice_prompt(
+        question="选哪个更合适？",
+        my_chart_json='{"palaces": {"命宫": "紫微天府"}}',
+        chart_a_str='{"palaces": {"命宫": "七杀"}}',
+        chart_b_str='{"palaces": {"命宫": "天机"}}'
+    )
+    for term in banned_bazi_terms:
+        assert term not in p2, f"紫微择偶 Prompt 混入八字术语: {term}"

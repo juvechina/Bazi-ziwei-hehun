@@ -180,7 +180,6 @@ def build_bazi_hehun_prompt(
         method_name = "以子平格局与五行生克为宗，深入剖析双方五行喜用互补度、日干相合、日支相生相克及格局调候"
 
     status_desc = ""
-    status_desc = ""
     if my_status or peer_status or relationship_status:
         status_desc = "\n【已知现实状态】我的婚姻状态：" + (my_status or "未知") + "；对方婚姻状态：" + (peer_status or "未知") + "；两人当前关系：" + (relationship_status or "未知") + "\n"
 
@@ -196,7 +195,6 @@ def build_bazi_hehun_prompt(
 1. 命盘地位与顺序固定：第一张为命主本人八字，第二张为对象八字，严禁混淆身份。
 2. 聚焦关系动力：深入推演两人的性格磨合点、现实阻力、金钱与事业互助能力、情感长久稳定性。
 3. 区分命理可能性与现实环境：结合已知现实事实，给出落地、温和、克制且有建设性的相处建议。
-4. 严禁恐吓断语（如克夫、克妻、必离等），严禁断生死灾病，用平实专业的大白话讲清命理机理。
 {status_desc}{facts_block}{mcp_block}
 【用户诉求与提问】
 {q_text}
@@ -237,7 +235,6 @@ def build_bazi_partner_choice_prompt(
 1. 命盘身份绝对固定：第一张=命主本人，第二张=候选人甲，第三张=候选人乙。
 2. 核心比对逻辑：优先看“命主最核心的五行/情感需求是什么”，再分别检验“甲能提供什么、乙能提供什么”。
 3. 区分表面吸引与深层供给：八字互动合多、感情热烈，并不等于适合长远婚姻；重点揭示甲与乙分别潜藏的八字结构性错配。
-4. 不替命主做绝对化武断决定，而是客观呈现各自的互动动力、相处成本与磨合难点，赋能用户自主抉择。
 {status_notes}{facts_block}{mcp_block}
 【用户咨询问题】
 {q_text}
